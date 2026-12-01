@@ -1,0 +1,60 @@
+# rencontres
+ia_a;ia_b;points;gagnes_a;gagnes_b;victoire_a_pct;echange_moyen
+polyvalente;attaquante;3000;1534;1466;51.1;1.49
+polyvalente;prudente;3000;755;2245;25.2;1.64
+polyvalente;reactive;3000;738;2262;24.6;2.13
+polyvalente;brute;3000;902;2098;30.1;1.18
+polyvalente;tempetecalme;3000;1069;1931;35.6;1.21
+attaquante;prudente;3000;2244;756;74.8;2.39
+attaquante;reactive;3000;477;2523;15.9;4.06
+attaquante;brute;3000;865;2135;28.8;0.99
+attaquante;tempetecalme;3000;660;2340;22.0;1.13
+prudente;reactive;3000;739;2261;24.6;2.04
+prudente;brute;3000;429;2571;14.3;0.78
+prudente;tempetecalme;3000;1559;1441;52.0;1.63
+reactive;brute;3000;1108;1892;36.9;0.77
+reactive;tempetecalme;3000;992;2008;33.1;1.48
+brute;tempetecalme;3000;1202;1798;40.1;1.28
+# classement
+ia;algorithme;victoire_pct;coups_gagnants;fautes;decision_ms_moy;decision_ms_max;intervalle_ms;reaction_ms;cerveau_ko;vitesse_coups_kmh;coups_liftes_pct;score
+polyvalente;Q(λ);33.3;3051;1927;0.0010;0.888;100;100.001;1133;23.2;20.4;0.3832
+attaquante;Q(λ)+bonus attaque;38.1;3130;2196;0.0010;0.550;100;100.001;1133;22.6;64.8;0.4166
+prudente;SARSA(λ);38.2;4227;3776;0.0010;0.080;100;100.001;1133;24.9;39.4;0.4173
+reactive;Q(λ)+ligue;61.0;5259;1815;0.0009;0.046;50;50.001;1133;20.1;43.1;0.7268
+brute;ajoutee;66.0;7144;4186;0.0009;0.457;50;50.001;1133;35.6;58.6;0.7619
+tempetecalme;ajoutee;63.5;5674;2615;0.0009;0.384;50;50.001;1133;20.4;9.2;0.7442
+# situations
+ia;hauteur;frappes;coups_gagnants;fautes;gagnants_pct;fautes_pct
+polyvalente;0;1037;182;559;17.55;53.91
+polyvalente;1;6942;1726;1121;24.86;16.15
+polyvalente;2;1642;409;143;24.91;8.71
+polyvalente;3;852;671;104;78.76;12.21
+attaquante;0;439;47;201;10.71;45.79
+attaquante;1;5454;617;920;11.31;16.87
+attaquante;2;6876;1850;604;26.91;8.78
+attaquante;3;1635;86;471;5.26;28.81
+prudente;0;1066;174;541;16.32;50.75
+prudente;1;6338;1161;1767;18.32;27.88
+prudente;2;3957;1519;937;38.39;23.68
+prudente;3;1923;942;531;48.99;27.61
+reactive;0;39;5;20;12.82;51.28
+reactive;1;6856;2464;529;35.94;7.72
+reactive;2;6390;1808;257;28.29;4.02
+reactive;3;2504;740;1009;29.55;40.30
+brute;0;174;58;56;33.33;32.18
+brute;1;3857;210;1422;5.44;36.87
+brute;2;4398;2430;1651;55.25;37.54
+brute;3;1539;559;861;36.32;55.95
+tempetecalme;0;768;155;244;20.18;31.77
+tempetecalme;1;5572;1150;1308;20.64;23.47
+tempetecalme;2;3591;1303;301;36.29;8.38
+tempetecalme;3;885;71;512;8.02;57.85
+# contre_style_humain
+ia;points;gagnes;victoire_pct;echange_moyen
+polyvalente;3000;437;14.6;0.93
+attaquante;3000;1237;41.2;1.65
+prudente;3000;1215;40.5;1.35
+reactive;3000;1225;40.8;1.15
+brute;3000;2176;72.5;0.68
+tempetecalme;3000;1802;60.1;0.97
+# plus_performante;brute

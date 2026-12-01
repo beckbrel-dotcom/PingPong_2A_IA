@@ -1,0 +1,15 @@
+Match réel dans le jeu (IA Réactive contre IA Attaquante, 1 manche de 11 points,
+fenêtre 1280×720, PC portable ordinaire, 29/11/2026) — ligne de matchs.csv :
+
+  Vainqueur                  : IA Réactive, 11-1 (12 points joués, échange moyen 3,25 frappes)
+  Images par seconde         : 45 en moyenne
+  Processeur                 : 100 % d'un cœur (rendu 3D, public et IA compris)
+  Mémoire vive (pic)         : 279 Mo pour tout le jeu
+  Décision IA Réactive       : 0,039 ms en moyenne, 5,7 ms au maximum
+  Décision IA Attaquante     : 0,014 ms en moyenne, 0,08 ms au maximum
+  Cerveau d'une IA           : 1 133 Ko (145 008 valeurs Q et leurs compteurs)
+
+Les décisions des IA prennent quelques centièmes de milliseconde (une lecture
+dans leurs tables apprises), alors qu'une image dure 22 ms : l'IA ne coûte
+presque rien face au rendu 3D. Le maximum de la Réactive (5,7 ms) est un pic
+isolé ; la moyenne reste à 0,04 ms.

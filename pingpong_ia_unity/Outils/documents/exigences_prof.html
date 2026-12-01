@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Projet attendu — IA model-free</title>
+<!-- Source de Documents/EXIGENCES_PROF.pdf. Pour régénérer le PDF :
+     google-chrome --headless --no-pdf-header-footer --print-to-pdf=Documents/EXIGENCES_PROF.pdf Outils/documents/exigences_prof.html -->
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; color: #1d2330; line-height: 1.45; }
+  h1 { font-size: 19pt; margin: 0 0 2pt; color: #14306b; }
+  .sous { color: #5a6275; margin-bottom: 14pt; }
+  h2 { font-size: 13pt; color: #14306b; border-bottom: 1.5pt solid #c9d3e8; padding-bottom: 2pt; margin: 16pt 0 6pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0; page-break-inside: auto; }
+  tr { page-break-inside: avoid; }
+  th, td { border: 0.6pt solid #c9d3e8; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+  th { background: #eef2fa; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; background: #f3f5f9; padding: 0 2pt; }
+  .def { border-left: 3pt solid #14306b; background: #f5f7fc; padding: 6pt 10pt; margin: 6pt 0; }
+  .ok { color: #1c7c3a; font-weight: bold; text-align: center; white-space: nowrap; }
+  .afaire { color: #a15c00; font-weight: bold; text-align: center; white-space: nowrap; }
+  ul { margin: 4pt 0 4pt 16pt; padding: 0; } li { margin: 2pt 0; }
+</style></head><body>
+
+<h1>Projet Ping-Pong IA : ce qui est attendu</h1>
+<div class="sous">ENSISA 2A · AI and Reinforcement Learning · enseignant : Ali Ismail-Fawaz · groupe de trois élèves</div>
+
+<h2>1. Le projet en une phrase</h2>
+<p>C'est un jeu de tennis de table en 3D, sous Unity. Des IA <b>model-free</b>
+s'y affrontent. Une soutenance justifie le choix de l'IA utilisée.</p>
+
+<h2>2. Les exigences du prof</h2>
+<p><b>a) Une « free IA », c'est-à-dire une IA model-free</b>. La définition a
+été confirmée par le prof :</p>
+<div class="def">
+  <ul>
+    <li>Elle apprend par essais et erreurs.</li>
+    <li>Elle ne connaît pas le modèle de l'environnement : ni les
+      probabilités de transition, ni les règles. Elle découvre tout seule.</li>
+    <li>Elle a accès à toutes les actions possibles et prend ses propres
+      décisions.</li>
+  </ul>
+</div>
+<p>Le choix de l'algorithme est libre, du moment qu'il est sans modèle.
+Exemples : Monte Carlo, SARSA, Q-learning, DQN…</p>
+<p><b>b) Deux IA dans le jeu</b>, pour le mode IA contre IA :</p>
+<ul>
+  <li>l'IA la plus performante possible ;</li>
+  <li>une IA forte seulement dans certaines situations.</li>
+</ul>
+<p><b>c) « La plus performante »</b>, c'est un compromis entre le taux de
+victoire et le temps de réaction.</p>
+<p><b>d) Un profilage</b> :</p>
+<ul>
+  <li>la mémoire vive (RAM) ;</li>
+  <li>le processeur (CPU) ;</li>
+  <li>les images par seconde (FPS) ;</li>
+  <li>le temps de décision de l'IA.</li>
+</ul>
+<p><b>e) La soutenance</b> :</p>
+<ul>
+  <li>18 minutes par groupe, partagées entre les trois élèves ;</li>
+  <li>3 minutes de démo vidéo ;</li>
+  <li>son but est de justifier le choix des IA. Le jeu et ses obstacles ne sont
+    présentés que brièvement.</li>
+</ul>
+
+<h2>3. Ce qui est permis et ce qui ne l'est pas</h2>
+<table>
+  <tr><th>Permis</th><th>Interdit</th></tr>
+  <tr><td>N'importe quel algorithme sans modèle : Q-learning, SARSA, Monte Carlo, DQN…</td>
+      <td>La programmation dynamique, ou toute IA qui utilise le modèle : le simulateur de la balle, P(s′|s,a).</td></tr>
+  <tr><td>Découper les situations et les coups en cases. C'est la représentation des états.</td>
+      <td>Écrire des règles ou des comportements à la main dans l'IA, comme « c'est ton tour », « va là » ou « ne fais pas de volée ».</td></tr>
+  <tr><td>Spécialiser une IA par sa récompense, par exemple avec un bonus pour l'attaque.</td>
+      <td>Interdire ou masquer des actions pour la spécialiser.</td></tr>
+  <tr><td>Laisser l'environnement (l'arbitre) appliquer les règles et donner +1 ou −1.</td>
+      <td>Donner à l'IA les règles, la physique ou les dimensions de la table.</td></tr>
+</table>
+
+<h2>4. Ce qu'on attend de chaque IA du groupe</h2>
+<p>Chaque membre du groupe peut proposer sa propre IA. Le tournoi les compare
+toutes, et les meilleures sont gardées dans le jeu. Pour être retenue, une IA
+doit remplir six conditions :</p>
+<table>
+  <tr><th>Condition</th><th>Concrètement</th></tr>
+  <tr><td>Être sans modèle</td>
+      <td>Elle ne voit que la position et la vitesse de la balle, et sa propre raquette. Elle ne reçoit que la récompense de fin de point. Elle ne doit pas utiliser <code>SimulateurBalle</code>, <code>ConfigJeu</code> ni <code>GestionnaireMatch</code>.</td></tr>
+  <tr><td>Ne contenir aucune règle écrite</td>
+      <td>Rien de ce genre : « si c'est mon tour… », « attendre le rebond… », « viser le sommet du rebond… ». L'arbitre punit les fautes, et l'IA doit l'apprendre seule.</td></tr>
+  <tr><td>Garder toutes les actions</td>
+      <td>On ne masque aucun coup. Pour spécialiser une IA, on passe uniquement par la récompense.</td></tr>
+  <tr><td>Respecter le même cadre que les autres IA</td>
+      <td>Elle hérite de <code>JoueurIA</code>. Le temps de réaction, la vitesse de la raquette et l'imprécision du geste sont imposés par l'environnement, et sont les mêmes pour toutes.</td></tr>
+  <tr><td>Être mesurée</td>
+      <td>Elle passe le tournoi commun : 3 000 points par rencontre, graine fixe, avec ce score :<br>
+          <code>score = 0,7 × victoires + 0,3 × (réaction la plus rapide / sa réaction)</code>.<br>
+          Son profilage (RAM, CPU, FPS, temps de décision) est affiché pendant le match.</td></tr>
+  <tr><td>Être rendue complète</td>
+      <td>Trois éléments :
+        <ul>
+          <li>son fichier <code>IA&lt;Prenom&gt;.cs</code> ;</li>
+          <li>sa mémoire entraînée <code>CerveauIA&lt;Prenom&gt;.txt</code> ;</li>
+          <li>sa déclaration dans <code>ProfilsIA.Liste</code>.</li>
+        </ul>
+        Le mode d'emploi est dans <code>GUIDE_IA.md</code>.</td></tr>
+</table>
+
+<h2>5. Où chaque exigence est remplie dans le projet</h2>
+<table>
+  <tr><th>Exigence</th><th>Réponse</th><th>État</th></tr>
+  <tr><td>IA model-free</td><td>Q-learning en trois tables : se placer, frapper, servir. Elle ne reçoit que la position et la vitesse de la balle, et +1 ou −1 à la fin du point. Aucune règle n'est écrite dans son code. Voir <code>Assets/Scripts/ENSISA/IA/IALibre.cs</code>.</td><td class="ok">✔</td></tr>
+  <tr><td>Toutes les actions</td><td>60 placements, 120 coups et 120 services, tous permis à chaque décision.</td><td class="ok">✔</td></tr>
+  <tr><td>La plus performante</td><td>L'IA Réactive : meilleur score de compromis (0,617) au tournoi entre quatre candidates. Voir <code>ResultatsIA/tournoi_ia.csv</code>.</td><td class="ok">✔</td></tr>
+  <tr><td>Forte dans certaines situations</td><td>L'IA Attaquante : le même Q-learning, avec un bonus de récompense pour les coups rapides et liftés. C'est la meilleure sur les balles basses et moyennes.</td><td class="ok">✔</td></tr>
+  <tr><td>Compromis victoire / réaction</td><td><code>score = 0,7 × victoires + 0,3 × (réaction la plus rapide / sa réaction)</code></td><td class="ok">✔</td></tr>
+  <tr><td>Profilage</td><td>Affiché pendant le match (touche Tab) et enregistré à chaque match dans <code>matchs.csv</code>. Mesures : 49 FPS, 87 % d'un cœur, 267 Mo, 0,02 ms par décision. Voir <code>ResultatsIA/profilage.txt</code>.</td><td class="ok">✔</td></tr>
+  <tr><td>Justification écrite</td><td><code>Documents/JUSTIFICATION_IA.pdf</code></td><td class="ok">✔</td></tr>
+  <tr><td>Jeu prêt à lancer</td><td>Pour Windows et Linux, dans la page Releases du dépôt. Unity n'est pas nécessaire pour jouer.</td><td class="ok">✔</td></tr>
+  <tr><td>Soutenance (18 min, 3 parties)</td><td>Diapositives LaTeX (Beamer). Il reste à écrire les noms des élèves et à compiler.</td><td class="afaire">à finir</td></tr>
+  <tr><td>Démo vidéo (3 min)</td><td>À enregistrer : joueur contre IA, IA contre IA avec les mesures, obstacles activés.</td><td class="afaire">à faire</td></tr>
+</table>
+
+<h2>6. Où se trouve le code</h2>
+<table>
+  <tr><th>Quoi</th><th>Où</th></tr>
+  <tr><td>Les IA</td><td>Tout est dans <code>Assets/Scripts/ENSISA/IA/</code> :
+    <ul>
+      <li><code>JoueurIA.cs</code> : ce que toute IA doit faire ;</li>
+      <li><code>IALibre.cs</code> : le Q-learning, les profils, l'entraînement et le tournoi ;</li>
+      <li><code>ControleurIA.cs</code> : relie une IA au jeu ;</li>
+      <li><code>IAModele.cs</code> : le modèle pour ajouter une IA.</li>
+    </ul>
+    Les cerveaux entraînés sont dans <code>Assets/Resources/CerveauIA*.txt</code>.</td></tr>
+  <tr><td>Le jeu</td><td>
+    <ul>
+      <li><code>Assets/Scripts/ENSISA/Jeu/</code> : les règles et l'arbitre (<code>GestionnaireMatch.cs</code>), la physique de la balle, les raquettes, le joueur humain, les obstacles ;</li>
+      <li><code>Decor/</code>, <code>Son/</code> et <code>Interface/</code> : le reste du jeu.</li>
+    </ul></td></tr>
+  <tr><td>Les résultats</td><td><code>ResultatsIA/</code> : le tournoi, les courbes d'apprentissage, le profilage et les journaux d'entraînement.</td></tr>
+</table>
+</body></html>
